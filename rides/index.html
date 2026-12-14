@@ -85,9 +85,25 @@
 
 <header class="hero">
   <!-- HERO CLIP: add assets/hero.mp4 (short, muted, landscape) and assets/hero.jpg (still frame shown while it loads). -->
-  <video id="heroVideo" autoplay muted loop playsinline poster="assets/hero.jpg" aria-hidden="true">
-    <source src="assets/hero.mp4" type="video/mp4">
-  </video>
+  <video id="heroVideo" autoplay muted loop playsinline aria-hidden="true"></video>
+  <script>
+  /* HERO CLIPS: one line per clip. Each visit shows the next one in the list. */
+  var HERO_CLIPS = [
+    { video: "assets/hero-gameday.mp4", poster: "assets/hero-gameday.jpg" },
+    { video: "assets/hero.mp4",         poster: "assets/hero.jpg" }
+  ];
+  (function () {
+    var n = HERO_CLIPS.length, i;
+    try {
+      var last = parseInt(localStorage.getItem("heroClip"), 10);
+      i = isNaN(last) ? Math.floor(Math.random() * n) : (last + 1) % n;
+      localStorage.setItem("heroClip", i);
+    } catch (e) { i = Math.floor(Math.random() * n); }
+    var v = document.getElementById("heroVideo");
+    v.poster = HERO_CLIPS[i].poster;
+    v.src = HERO_CLIPS[i].video;
+  })();
+  </script>
 
   <div class="topbar">
     <a class="brand" href="./">
